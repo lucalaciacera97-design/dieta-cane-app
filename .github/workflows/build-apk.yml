@@ -31,6 +31,12 @@ jobs:
             npx --yes @capacitor/cli@latest copy android
           fi
 
+      - name: Fix deprecated proguard file for Gradle 9
+        run: |
+          if [ -f "node_modules/@capacitor/android/capacitor/build.gradle" ]; then
+            sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" node_modules/@capacitor/android/capacitor/build.gradle
+          fi
+
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
