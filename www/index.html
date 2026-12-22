@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calcolatore Dieta Cane - Standard FEDIAF</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#121518">
 <style>
   :root {
@@ -131,7 +131,7 @@
         </thead>
         <tbody id="recipeBody"></tbody>
       </table>
-      <p class="note">Valori normalizzati per <b>1000 kcal</b>. <b>MyPetPrime (da etichetta)</b> ha i valori garantiti per 100 g (1 misurino = 5 g); macroelementi non garantiti a 0[cite: 2].</p>
+      <p class="note">Valori normalizzati per <b>1000 kcal</b>. <b>MyPetPrime (da etichetta)</b> ha i valori garantiti per 100 g (1 misurino = 5 g); macroelementi non garantiti a 0.</p>
     </div>
 
     <div class="card" id="addFoodCard" style="display:none; border-color: var(--accent);">
@@ -401,8 +401,17 @@ function updateAll() {
 }
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(reg => console.log("SW OK:", reg.scope))
+      .catch(err => console.warn("SW KO:", err));
+  });
 }
+
+populateCats(); syncLabel(); renderFoodList(); updateAll();
+</script>
+</body>
+</html>
 
 populateCats(); syncLabel(); renderFoodList(); updateAll();
 </script>
