@@ -1,9 +1,0 @@
-{
-    "name": "Dieta Cane FEDIAF",
-    "short_name": "Dieta Cane",
-    "start_url": "./index.html",
-    "scope": "./",
-    "display": "standalone",
-    "background_color": "#121518",
-    "theme_color": "#121518"
-  }
