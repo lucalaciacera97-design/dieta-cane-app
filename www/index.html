@@ -6,6 +6,7 @@
 <title>Calcolatore Dieta Cane - Standard FEDIAF</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#121518">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
   :root {
     --bg: #121518; --panel: #1c2126; --panel-alt: #242a31; --border: #323a43;
@@ -17,31 +18,32 @@
   h1, h2 { margin: 0 0 12px 0; font-weight: 600; }
   h1 { font-size: 1.25rem; }
   h2 { font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px; }
-  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; max-width: 1440px; margin: 0 auto; }
   @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
-  .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 110px; }
-  label { font-size: 0.8rem; color: var(--muted); }
+  .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 105px; }
+  label { font-size: 0.78rem; color: var(--muted); }
   input, select, button {
     background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 9px 11px; font-size: 0.95rem;
+    border-radius: 6px; padding: 9px 11px; font-size: 0.92rem;
   }
   button { cursor: pointer; background: var(--accent); border-color: var(--accent); font-weight: 600; touch-action: manipulation; }
   button.secondary { background: var(--panel-alt); border-color: var(--border); }
+  button.small { padding: 6px 9px; font-size: 0.8rem; }
   button.danger { background: #7f1d1d; border-color: #991b1b; padding: 6px 10px; font-size: 0.82rem; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   th { color: var(--muted); font-weight: 500; }
   .kpi-box { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px; background: var(--panel-alt); padding: 12px; border-radius: 6px; border: 1px solid var(--border); }
   @media (min-width: 600px) { .kpi-box { grid-template-columns: repeat(4, 1fr); } }
   .kpi .val { font-size: 1.25rem; font-weight: 700; }
   .kpi .lbl { font-size: 0.75rem; color: var(--muted); }
-  .nut-row { display: grid; grid-template-columns: 145px 1fr 125px 72px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #262c34; font-size: 0.82rem; }
-  @media (max-width: 560px) {
+  .nut-row { display: grid; grid-template-columns: 150px 1fr 165px 72px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #262c34; font-size: 0.82rem; }
+  @media (max-width: 640px) {
     .nut-row { grid-template-columns: 1fr 72px; gap: 4px 8px; }
     .nut-row .bar-bg { grid-column: 1 / -1; order: 3; }
-    .nut-row .nut-val { text-align: right; }
+    .nut-row .nut-val { text-align: right; font-size: 0.78rem; }
   }
   .bar-bg { background: #101316; height: 10px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
   .bar-fill { height: 100%; width: 0%; }
@@ -58,17 +60,21 @@
     padding: 9px 10px; text-align: left; font-weight: 500;
   }
   .item-btn.active { background: rgba(59,130,246,0.22); }
+  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .history-item:last-child { border-bottom: 0; }
+  .history-meta { font-size: 0.76rem; color: var(--muted); }
+  .status-msg { font-size: 0.8rem; color: #93c5fd; margin-top: 6px; min-height: 1.1em; }
 </style>
 </head>
 <body>
 
-<div style="max-width:1400px; margin: 0 auto 12px auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+<div style="max-width:1440px; margin: 0 auto 12px auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
   <h1>Calcolatore Dieta Cane — FEDIAF</h1>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <button type="button" class="secondary" onclick="toggleAddModal()">+ Alimento</button>
-    <button type="button" class="secondary" onclick="exportJSON()">Esporta</button>
-    <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">Importa</button>
-    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+    <button type="button" class="secondary" onclick="toggleAddModal()">+ Crea Alimento</button>
+    <button type="button" class="secondary" onclick="exportExcel()">Esporta Excel</button>
+    <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">Importa Excel / JSON</button>
+    <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.json,application/json" style="display:none" onchange="importFileHandler(event)">
     <button type="button" class="secondary" onclick="resetDB()">Reset DB</button>
     <button type="button" class="secondary" onclick="resetRecipe()">Svuota</button>
   </div>
@@ -96,9 +102,52 @@
       </div>
       <div class="kpi-box">
         <div class="kpi"><div class="val" id="rerVal">0</div><div class="lbl">RER (kcal)</div></div>
-        <div class="kpi"><div class="val" id="merVal">0</div><div class="lbl">MER (kcal)</div></div>
+        <div class="kpi"><div class="val" id="merVal">0</div><div class="lbl">MER target (kcal)</div></div>
         <div class="kpi"><div class="val" id="recKcal">0</div><div class="lbl">Ricetta (kcal)</div></div>
-        <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura</div></div>
+        <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura MER</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="addFoodCard" style="display:none; border-color: var(--accent);">
+      <h2>Crea Nuovo Alimento / Integratore (valori per 100 g)</h2>
+      <div class="row">
+        <div class="field" style="flex:2;"><label>Nome *</label><input type="text" id="cfName" placeholder="Es. Tacchino coscia cotta"></div>
+        <div class="field"><label>Categoria</label>
+          <select id="cfCat">
+            <option>CARNE — Pollame</option><option>CARNE — Maiale</option><option>CARNE — Ovini</option>
+            <option>CARNE — Bovino</option><option>CARNE — Altre</option><option>PESCE</option>
+            <option>CEREALI</option><option>VERDURE</option><option>FORMAGGI e UOVA</option>
+            <option>OLI e GRASSI</option><option>INTEGRATORI</option>
+          </select>
+        </div>
+        <div class="field"><label>kcal</label><input type="number" id="cfKcal" value="0" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Prot (g)</label><input type="number" id="cfProt" value="0" step="0.1"></div>
+        <div class="field"><label>Grassi (g)</label><input type="number" id="cfFat" value="0" step="0.1"></div>
+        <div class="field"><label>Ca (mg)</label><input type="number" id="cfCa" value="0" step="0.1"></div>
+        <div class="field"><label>P (mg)</label><input type="number" id="cfP" value="0" step="0.1"></div>
+        <div class="field"><label>Na (mg)</label><input type="number" id="cfNa" value="0" step="0.1"></div>
+        <div class="field"><label>K (mg)</label><input type="number" id="cfK" value="0" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Mg (mg)</label><input type="number" id="cfMg" value="0" step="0.1"></div>
+        <div class="field"><label>Fe (mg)</label><input type="number" id="cfFe" value="0" step="0.01"></div>
+        <div class="field"><label>Cu (mg)</label><input type="number" id="cfCu" value="0" step="0.01"></div>
+        <div class="field"><label>Zn (mg)</label><input type="number" id="cfZn" value="0" step="0.01"></div>
+        <div class="field"><label>Se (µg)</label><input type="number" id="cfSe" value="0" step="0.1"></div>
+        <div class="field"><label>I (µg)</label><input type="number" id="cfI" value="0" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Vit A (UI)</label><input type="number" id="cfVitA" value="0" step="1"></div>
+        <div class="field"><label>Vit D (UI)</label><input type="number" id="cfVitD" value="0" step="0.1"></div>
+        <div class="field"><label>Vit E (UI)</label><input type="number" id="cfVitE" value="0" step="0.1"></div>
+        <div class="field"><label>B12 (µg)</label><input type="number" id="cfB12" value="0" step="0.01"></div>
+        <div class="field"><label>EPA+DHA (mg)</label><input type="number" id="cfOmega" value="0" step="1"></div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" onclick="saveCustomFood()">Salva nel DB</button>
+        <button type="button" class="secondary" onclick="toggleAddModal()">Annulla</button>
       </div>
     </div>
 
@@ -131,56 +180,28 @@
         </thead>
         <tbody id="recipeBody"></tbody>
       </table>
-      <p class="note">Valori normalizzati per <b>1000 kcal</b>. <b>MyPetPrime (da etichetta)</b> ha i valori garantiti per 100 g (1 misurino = 5 g); macroelementi non garantiti a 0.</p>
+
+      <div class="row" style="margin-top:12px;">
+        <div class="field" style="flex:2;">
+          <label>Nome ricetta da salvare nello storico</label>
+          <input type="text" id="recipeNameInput" placeholder="Es. Giorno Pollo + Riso 20kg">
+        </div>
+        <button type="button" onclick="saveRecipeToHistory()">Salva nello storico</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+      <p class="note"><b>MyPetPrime (da etichetta)</b>: valori garantiti per 100 g (1 misurino = 5 g); macroelementi non garantiti a 0.</p>
     </div>
 
-    <div class="card" id="addFoodCard" style="display:none; border-color: var(--accent);">
-      <h2>Aggiungi Alimento / Integratore (per 100 g)</h2>
-      <div class="row">
-        <div class="field" style="flex:2;"><label>Nome</label><input type="text" id="cfName"></div>
-        <div class="field"><label>Categoria</label>
-          <select id="cfCat">
-            <option>CARNE — Pollame</option><option>CARNE — Maiale</option><option>CARNE — Ovini</option>
-            <option>CARNE — Bovino</option><option>CARNE — Altre</option><option>PESCE</option>
-            <option>CEREALI</option><option>VERDURE</option><option>FORMAGGI e UOVA</option>
-            <option>OLI e GRASSI</option><option>INTEGRATORI</option>
-          </select>
-        </div>
-        <div class="field"><label>kcal</label><input type="number" id="cfKcal" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Prot</label><input type="number" id="cfProt" value="0" step="0.1"></div>
-        <div class="field"><label>Grassi</label><input type="number" id="cfFat" value="0" step="0.1"></div>
-        <div class="field"><label>Ca</label><input type="number" id="cfCa" value="0" step="0.1"></div>
-        <div class="field"><label>P</label><input type="number" id="cfP" value="0" step="0.1"></div>
-        <div class="field"><label>Na</label><input type="number" id="cfNa" value="0" step="0.1"></div>
-        <div class="field"><label>K</label><input type="number" id="cfK" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Mg</label><input type="number" id="cfMg" value="0" step="0.1"></div>
-        <div class="field"><label>Fe</label><input type="number" id="cfFe" value="0" step="0.01"></div>
-        <div class="field"><label>Cu</label><input type="number" id="cfCu" value="0" step="0.01"></div>
-        <div class="field"><label>Zn</label><input type="number" id="cfZn" value="0" step="0.01"></div>
-        <div class="field"><label>Se</label><input type="number" id="cfSe" value="0" step="0.1"></div>
-        <div class="field"><label>I</label><input type="number" id="cfI" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Vit A</label><input type="number" id="cfVitA" value="0" step="1"></div>
-        <div class="field"><label>Vit D</label><input type="number" id="cfVitD" value="0" step="0.1"></div>
-        <div class="field"><label>Vit E</label><input type="number" id="cfVitE" value="0" step="0.1"></div>
-        <div class="field"><label>B12</label><input type="number" id="cfB12" value="0" step="0.01"></div>
-        <div class="field"><label>EPA+DHA</label><input type="number" id="cfOmega" value="0" step="1"></div>
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button type="button" onclick="saveCustomFood()">Salva</button>
-        <button type="button" class="secondary" onclick="toggleAddModal()">Annulla</button>
-      </div>
+    <div class="card">
+      <h2>3. Storico Ricette Salvate</h2>
+      <div class="list-box" style="max-height:260px;" id="historyList"></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>3. Monitoraggio FEDIAF (Adult Maintenance / 1000 kcal)</h2>
+    <h2 id="fediafHeading">4. Monitoraggio FEDIAF (scalato su MER giornaliero)</h2>
     <div id="fediafResults"></div>
+    <p class="note">Tutti i limiti minimi e massimi FEDIAF sono scalati per <b>MER / 1000 kcal</b> (valori totali giornalieri attesi per il cane, non solo per 1000 kcal). Il rapporto <b>Ca:P</b> resta adimensionale (target 1.0–2.0).</p>
   </div>
 </div>
 
@@ -256,9 +277,22 @@ const FEDIAF = [
   { key: "omega", label: "EPA + DHA", unit: "mg", min: 100, max: null }
 ];
 
-let db = JSON.parse(localStorage.getItem("dogDietDB_v4")) || DEFAULT_DB;
-let recipe = JSON.parse(localStorage.getItem("dogDietRecipe_v4")) || [];
+const DB_KEY = "dogDietDB_v5";
+const RECIPE_KEY = "dogDietRecipe_v5";
+const HISTORY_KEY = "dogDietHistory_v5";
+
+let db = JSON.parse(localStorage.getItem(DB_KEY) || localStorage.getItem("dogDietDB_v4") || "null") || [...DEFAULT_DB];
+let recipe = JSON.parse(localStorage.getItem(RECIPE_KEY) || localStorage.getItem("dogDietRecipe_v4") || "null") || [];
+let historyList = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
 let selectedIdx = 0;
+
+function setStatus(msg) {
+  document.getElementById("statusMsg").textContent = msg || "";
+}
+
+function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+function saveRecipe() { localStorage.setItem(RECIPE_KEY, JSON.stringify(recipe)); }
+function saveHistory() { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList)); }
 
 function syncLabel() {
   const f = db[selectedIdx] || db[0];
@@ -299,105 +333,374 @@ document.getElementById("foodList").addEventListener("click", (e) => {
 function addIngredient() {
   const g = parseFloat(document.getElementById("foodGrams").value);
   if (isNaN(g) || g <= 0) return;
-  recipe.push({ idx: selectedIdx, grams: g });
-  saveAndRefresh();
+  const f = db[selectedIdx];
+  if (!f) return;
+  recipe.push({ name: f.name, idx: selectedIdx, grams: g });
+  saveRecipe();
+  updateAll();
 }
 
-function removeIngredient(i) { recipe.splice(i, 1); saveAndRefresh(); }
-function resetRecipe() { recipe = []; saveAndRefresh(); }
+function removeIngredient(i) {
+  recipe.splice(i, 1);
+  saveRecipe();
+  updateAll();
+}
+
+function resetRecipe() {
+  recipe = [];
+  saveRecipe();
+  updateAll();
+  setStatus("Ricetta svuotata.");
+}
+
 function resetDB() {
   if (confirm("Ripristinare il database base?")) {
-    db = [...DEFAULT_DB]; selectedIdx = 0;
-    localStorage.setItem("dogDietDB_v4", JSON.stringify(db));
+    db = DEFAULT_DB.map(x => ({ ...x }));
+    selectedIdx = 0;
+    saveDB();
     populateCats(); syncLabel(); renderFoodList(); updateAll();
+    setStatus("Database ripristinato.");
   }
 }
-function saveAndRefresh() { localStorage.setItem("dogDietRecipe_v4", JSON.stringify(recipe)); updateAll(); }
+
 function toggleAddModal() {
   const card = document.getElementById("addFoodCard");
   card.style.display = card.style.display === "none" ? "block" : "none";
 }
+
 function saveCustomFood() {
   const name = document.getElementById("cfName").value.trim();
   if (!name) return alert("Inserisci un nome.");
-  db.push({
-    name, cat: document.getElementById("cfCat").value,
-    kcal: +document.getElementById("cfKcal").value || 0, prot: +document.getElementById("cfProt").value || 0,
-    fat: +document.getElementById("cfFat").value || 0, ca: +document.getElementById("cfCa").value || 0,
-    p: +document.getElementById("cfP").value || 0, na: +document.getElementById("cfNa").value || 0,
-    k: +document.getElementById("cfK").value || 0, mg: +document.getElementById("cfMg").value || 0,
-    fe: +document.getElementById("cfFe").value || 0, cu: +document.getElementById("cfCu").value || 0,
-    zn: +document.getElementById("cfZn").value || 0, se: +document.getElementById("cfSe").value || 0,
-    i: +document.getElementById("cfI").value || 0, vitA: +document.getElementById("cfVitA").value || 0,
-    vitD: +document.getElementById("cfVitD").value || 0, vitE: +document.getElementById("cfVitE").value || 0,
-    b12: +document.getElementById("cfB12").value || 0, omega: +document.getElementById("cfOmega").value || 0
-  });
-  selectedIdx = db.length - 1;
-  localStorage.setItem("dogDietDB_v4", JSON.stringify(db));
+  const item = {
+    name,
+    cat: document.getElementById("cfCat").value,
+    kcal: +document.getElementById("cfKcal").value || 0,
+    prot: +document.getElementById("cfProt").value || 0,
+    fat: +document.getElementById("cfFat").value || 0,
+    ca: +document.getElementById("cfCa").value || 0,
+    p: +document.getElementById("cfP").value || 0,
+    na: +document.getElementById("cfNa").value || 0,
+    k: +document.getElementById("cfK").value || 0,
+    mg: +document.getElementById("cfMg").value || 0,
+    fe: +document.getElementById("cfFe").value || 0,
+    cu: +document.getElementById("cfCu").value || 0,
+    zn: +document.getElementById("cfZn").value || 0,
+    se: +document.getElementById("cfSe").value || 0,
+    i: +document.getElementById("cfI").value || 0,
+    vitA: +document.getElementById("cfVitA").value || 0,
+    vitD: +document.getElementById("cfVitD").value || 0,
+    vitE: +document.getElementById("cfVitE").value || 0,
+    b12: +document.getElementById("cfB12").value || 0,
+    omega: +document.getElementById("cfOmega").value || 0
+  };
+  const existingIdx = db.findIndex(d => d.name.toLowerCase() === name.toLowerCase());
+  if (existingIdx >= 0) {
+    db[existingIdx] = item;
+    selectedIdx = existingIdx;
+  } else {
+    db.push(item);
+    selectedIdx = db.length - 1;
+  }
+  saveDB();
   populateCats(); syncLabel(); renderFoodList(); toggleAddModal();
   document.getElementById("cfName").value = "";
+  setStatus(`Alimento "${name}" salvato nel DB.`);
 }
-function exportJSON() {
-  const blob = new Blob([JSON.stringify({
-    weight: +document.getElementById("dogWeight").value || 20,
-    activity: +document.getElementById("dogActivity").value || 1.4, db, recipe
-  }, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = "dieta_cane_fediaf.json"; a.click();
-  URL.revokeObjectURL(url);
+
+function getRecipeIngredient(entry) {
+  if (entry.name) {
+    const byName = db.findIndex(d => d.name === entry.name);
+    if (byName >= 0) return { food: db[byName], idx: byName };
+  }
+  const f = db[entry.idx];
+  return f ? { food: f, idx: entry.idx } : null;
 }
-function importJSON(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const d = JSON.parse(r.result);
-      if (Array.isArray(d.db)) { db = d.db; localStorage.setItem("dogDietDB_v4", JSON.stringify(db)); }
-      if (Array.isArray(d.recipe)) { recipe = d.recipe; localStorage.setItem("dogDietRecipe_v4", JSON.stringify(recipe)); }
-      if (d.weight) document.getElementById("dogWeight").value = d.weight;
-      if (d.activity) document.getElementById("dogActivity").value = String(d.activity);
-      selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); updateAll();
-    } catch { alert("JSON non valido."); }
-  };
-  r.readAsText(file); e.target.value = "";
-}
-function updateAll() {
+
+function computeTotalsAndTargets() {
   const w = parseFloat(document.getElementById("dogWeight").value) || 20;
   const m = parseFloat(document.getElementById("dogActivity").value) || 1.4;
   const rer = 70 * Math.pow(w, 0.75);
   const mer = rer * m;
-  const tbody = document.getElementById("recipeBody");
-  tbody.innerHTML = "";
+  const scale = mer / 1000;
+
   const totals = { kcal:0, prot:0, fat:0, ca:0, p:0, na:0, k:0, mg:0, fe:0, cu:0, zn:0, se:0, i:0, vitA:0, vitD:0, vitE:0, b12:0, omega:0 };
+  const rows = [];
+
   recipe.forEach((entry, i) => {
-    const f = db[entry.idx]; if (!f) return;
+    const resolved = getRecipeIngredient(entry);
+    if (!resolved) return;
+    const { food: f } = resolved;
     const factor = entry.grams / 100;
     Object.keys(totals).forEach(k => totals[k] += (f[k] || 0) * factor);
+    rows.push({ i, food: f, grams: entry.grams, kcal: (f.kcal || 0) * factor });
+  });
+
+  const nutrients = FEDIAF.map(n => {
+    if (n.special === "ratio") {
+      const val = totals.p > 0 ? totals.ca / totals.p : 0;
+      return { ...n, val, minScaled: n.min, maxScaled: n.max };
+    }
+    const val = totals[n.key] || 0;
+    return {
+      ...n,
+      val,
+      minScaled: n.min * scale,
+      maxScaled: n.max != null ? n.max * scale : null
+    };
+  });
+
+  return { w, m, rer, mer, scale, totals, rows, nutrients };
+}
+
+function saveRecipeToHistory() {
+  if (!recipe.length) return alert("Aggiungi almeno un alimento prima di salvare.");
+  const calc = computeTotalsAndTargets();
+  const customName = document.getElementById("recipeNameInput").value.trim();
+  const entry = {
+    id: Date.now(),
+    name: customName || `Ricetta ${new Date().toLocaleDateString("it-IT")} (${Math.round(calc.totals.kcal)} kcal)`,
+    date: new Date().toLocaleString("it-IT"),
+    weight: calc.w,
+    activity: calc.m,
+    mer: Math.round(calc.mer),
+    kcal: Math.round(calc.totals.kcal),
+    items: recipe.map(r => {
+      const res = getRecipeIngredient(r);
+      return { name: res ? res.food.name : r.name, grams: r.grams };
+    })
+  };
+  historyList.unshift(entry);
+  historyList = historyList.slice(0, 50);
+  saveHistory();
+  renderHistory();
+  document.getElementById("recipeNameInput").value = "";
+  setStatus(`Salvata nello storico: "${entry.name}".`);
+}
+
+function loadHistoryEntry(id) {
+  const entry = historyList.find(h => h.id === id);
+  if (!entry) return;
+  document.getElementById("dogWeight").value = entry.weight;
+  document.getElementById("dogActivity").value = String(entry.activity);
+  recipe = entry.items.map(it => {
+    const idx = db.findIndex(d => d.name === it.name);
+    return { name: it.name, idx: idx >= 0 ? idx : 0, grams: it.grams };
+  });
+  saveRecipe();
+  updateAll();
+  setStatus(`Caricata ricetta: "${entry.name}".`);
+}
+
+function deleteHistoryEntry(id) {
+  historyList = historyList.filter(h => h.id !== id);
+  saveHistory();
+  renderHistory();
+}
+
+function renderHistory() {
+  const box = document.getElementById("historyList");
+  if (!historyList.length) {
+    box.innerHTML = `<div style="padding:12px;color:var(--muted);font-size:0.85rem;">Nessuna ricetta salvata nello storico.</div>`;
+    return;
+  }
+  box.innerHTML = historyList.map(h => `
+    <div class="history-item">
+      <div>
+        <div><b>${h.name}</b></div>
+        <div class="history-meta">${h.date} · Cane ${h.weight} kg · MER ${h.mer} kcal · Ricetta ${h.kcal} kcal (${h.items.length} ingredienti)</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="secondary small" onclick="loadHistoryEntry(${h.id})">Carica</button>
+        <button type="button" class="danger" onclick="deleteHistoryEntry(${h.id})">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function fmtNum(v) {
+  if (!isFinite(v)) return "0";
+  return Math.abs(v) < 10 ? v.toFixed(2) : Math.round(v);
+}
+
+function updateAll() {
+  const { rer, mer, totals, rows, nutrients } = computeTotalsAndTargets();
+  const tbody = document.getElementById("recipeBody");
+  tbody.innerHTML = "";
+  rows.forEach(r => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${f.name}</td><td style="color:var(--muted);">${f.cat}</td><td>${entry.grams}</td><td>${((f.kcal||0)*factor).toFixed(0)}</td><td style="text-align:right;"><button type="button" class="danger" onclick="removeIngredient(${i})">✕</button></td>`;
+    tr.innerHTML = `<td>${r.food.name}</td><td style="color:var(--muted);">${r.food.cat}</td><td>${r.grams}</td><td>${Math.round(r.kcal)}</td><td style="text-align:right;"><button type="button" class="danger" onclick="removeIngredient(${r.i})">✕</button></td>`;
     tbody.appendChild(tr);
   });
+
   document.getElementById("rerVal").textContent = Math.round(rer);
   document.getElementById("merVal").textContent = Math.round(mer);
   document.getElementById("recKcal").textContent = Math.round(totals.kcal);
   document.getElementById("recPct").textContent = mer > 0 ? Math.round((totals.kcal / mer) * 100) + "%" : "0%";
-  const per1000 = totals.kcal > 0 ? 1000 / totals.kcal : 0;
+  document.getElementById("fediafHeading").textContent = `4. Monitoraggio FEDIAF (target giornaliero su ${Math.round(mer)} kcal)`;
+
   const res = document.getElementById("fediafResults");
   res.innerHTML = "";
-  FEDIAF.forEach(n => {
-    const val = n.special === "ratio" ? (totals.p > 0 ? totals.ca / totals.p : 0) : totals[n.key] * per1000;
+  nutrients.forEach(n => {
     let cls = "ok", txt = "OK", col = "var(--ok)";
-    if (val < n.min) { cls = "low"; txt = "BASSO"; col = "var(--warn)"; }
-    if (n.max && val > n.max) { cls = "bad"; txt = "ALTO"; col = "var(--bad)"; }
-    if (totals.kcal === 0) { cls = "low"; txt = "-"; col = "var(--border)"; }
-    const pct = Math.min(100, (val / n.min) * 100);
-    const vStr = n.special === "ratio" ? val.toFixed(2) : (val < 10 ? val.toFixed(2) : Math.round(val));
-    const mStr = n.min < 10 ? n.min.toFixed(2) : n.min;
+    if (n.special === "ratio") {
+      if (totals.p === 0) { cls = "low"; txt = "-"; col = "var(--border)"; }
+      else if (n.val < n.min) { cls = "low"; txt = "BASSO"; col = "var(--warn)"; }
+      else if (n.val > n.max) { cls = "bad"; txt = "ALTO"; col = "var(--bad)"; }
+    } else {
+      if (totals.kcal === 0) { cls = "low"; txt = "-"; col = "var(--border)"; }
+      else if (n.val < n.minScaled) { cls = "low"; txt = "BASSO"; col = "var(--warn)"; }
+      else if (n.maxScaled != null && n.val > n.maxScaled) { cls = "bad"; txt = "ALTO"; col = "var(--bad)"; }
+    }
+    const pct = n.minScaled > 0 ? Math.min(100, (n.val / n.minScaled) * 100) : 0;
+    const vStr = n.special === "ratio" ? n.val.toFixed(2) : fmtNum(n.val);
+    const mStr = n.special === "ratio" ? n.min.toFixed(2) : fmtNum(n.minScaled);
     const row = document.createElement("div");
     row.className = "nut-row";
     row.innerHTML = `<div>${n.label}</div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div><div class="nut-val"><b>${vStr}</b> / ${mStr}${n.unit}</div><div class="badge ${cls}">${txt}</div>`;
     res.appendChild(row);
   });
+}
+
+function exportExcel() {
+  const calc = computeTotalsAndTargets();
+  const stamp = new Date().toISOString().slice(0, 10);
+
+  if (typeof XLSX !== "undefined") {
+    const wb = XLSX.utils.book_new();
+
+    const recipeSheet = XLSX.utils.json_to_sheet(calc.rows.map(r => ({
+      Alimento: r.food.name,
+      Categoria: r.food.cat,
+      Grammi: r.grams,
+      Kcal: Math.round(r.kcal)
+    })));
+    XLSX.utils.book_append_sheet(wb, recipeSheet, "Ricetta");
+
+    const nutSheet = XLSX.utils.json_to_sheet(calc.nutrients.map(n => ({
+      Nutriente: n.label,
+      Unita: n.unit,
+      Totale_Giornaliero: Number(n.val.toFixed(2)),
+      Target_Min_MER: Number(n.minScaled.toFixed(2)),
+      Target_Max_MER: n.maxScaled != null ? Number(n.maxScaled.toFixed(2)) : ""
+    })));
+    XLSX.utils.book_append_sheet(wb, nutSheet, "FEDIAF_MER");
+
+    const histSheet = XLSX.utils.json_to_sheet(historyList.map(h => ({
+      Nome: h.name,
+      Data: h.date,
+      Peso_kg: h.weight,
+      MER_kcal: h.mer,
+      Kcal_Ricetta: h.kcal,
+      Ingredienti: h.items.map(i => `${i.name} (${i.grams}g)`).join("; ")
+    })));
+    XLSX.utils.book_append_sheet(wb, histSheet, "Storico");
+
+    const dbSheet = XLSX.utils.json_to_sheet(db);
+    XLSX.utils.book_append_sheet(wb, dbSheet, "Database_Alimenti");
+
+    XLSX.writeFile(wb, `dieta_cane_fediaf_${stamp}.xlsx`);
+    setStatus("Esportato file Excel (.xlsx) con Ricetta, FEDIAF_MER, Storico e Database.");
+    return;
+  }
+
+  const csvRows = [
+    ["Sezione", "Nome", "Dettaglio", "Valore"],
+    ["Profilo", "Peso (kg)", "", calc.w],
+    ["Profilo", "MER (kcal)", "", Math.round(calc.mer)],
+    ...calc.rows.map(r => ["Ricetta", r.food.name, r.food.cat, r.grams]),
+    ...calc.nutrients.map(n => ["FEDIAF_MER", n.label, n.unit, Number(n.val.toFixed(2))])
+  ];
+  const csv = csvRows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `dieta_cane_fediaf_${stamp}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  setStatus("Offline: esportato CSV compatibile con Excel.");
+}
+
+function importFileHandler(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const lower = file.name.toLowerCase();
+
+  if (lower.endsWith(".json")) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (Array.isArray(d.db)) { db = d.db; saveDB(); }
+        if (Array.isArray(d.recipe)) { recipe = d.recipe; saveRecipe(); }
+        if (Array.isArray(d.history)) { historyList = d.history; saveHistory(); }
+        if (d.weight) document.getElementById("dogWeight").value = d.weight;
+        if (d.activity) document.getElementById("dogActivity").value = String(d.activity);
+        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
+        setStatus("Importazione JSON completata.");
+      } catch { alert("JSON non valido."); }
+    };
+    r.readAsText(file);
+  } else if (typeof XLSX !== "undefined") {
+    const r = new FileReader();
+    r.onload = (ev) => {
+      try {
+        const wb = XLSX.read(ev.target.result, { type: "array" });
+        if (wb.Sheets["Database_Alimenti"]) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets["Database_Alimenti"]);
+          if (rows.length) {
+            db = rows.map(row => ({
+              name: String(row.name || "Alimento"),
+              cat: String(row.cat || "CARNE — Altre"),
+              kcal: +row.kcal || 0, prot: +row.prot || 0, fat: +row.fat || 0,
+              ca: +row.ca || 0, p: +row.p || 0, na: +row.na || 0, k: +row.k || 0,
+              mg: +row.mg || 0, fe: +row.fe || 0, cu: +row.cu || 0, zn: +row.zn || 0,
+              se: +row.se || 0, i: +row.i || 0, vitA: +row.vitA || 0, vitD: +row.vitD || 0,
+              vitE: +row.vitE || 0, b12: +row.b12 || 0, omega: +row.omega || 0
+            }));
+            saveDB();
+          }
+        }
+        if (wb.Sheets["Ricetta"]) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets["Ricetta"]);
+          if (rows.length) {
+            recipe = rows.map(row => {
+              const name = String(row.Alimento || row.name || "");
+              const grams = parseFloat(row.Grammi ?? row.grams ?? 0);
+              const idx = db.findIndex(d => d.name === name);
+              return { name, idx: idx >= 0 ? idx : 0, grams: isNaN(grams) ? 0 : grams };
+            }).filter(x => x.grams > 0);
+            saveRecipe();
+          }
+        }
+        if (wb.Sheets["Storico"]) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets["Storico"]);
+          if (rows.length) {
+            historyList = rows.map((row, idx) => ({
+              id: Date.now() + idx,
+              name: String(row.Nome || `Ricetta ${idx + 1}`),
+              date: String(row.Data || ""),
+              weight: +row.Peso_kg || 20,
+              activity: 1.4,
+              mer: +row.MER_kcal || 0,
+              kcal: +row.Kcal_Ricetta || 0,
+              items: String(row.Ingredienti || "").split(";").map(s => s.trim()).filter(Boolean).map(part => {
+                const m = part.match(/^(.*)\s*\(([0-9.]+)g\)$/);
+                return m ? { name: m[1].trim(), grams: parseFloat(m[2]) } : { name: part, grams: 100 };
+              })
+            }));
+            saveHistory();
+          }
+        }
+        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
+        setStatus("Importazione Excel completata.");
+      } catch { alert("Impossibile leggere il file Excel."); }
+    };
+    r.readAsArrayBuffer(file);
+  } else {
+    alert("Libreria Excel non disponibile offline: usa un file JSON per l'importazione.");
+  }
+  e.target.value = "";
 }
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
@@ -408,12 +711,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 
-populateCats(); syncLabel(); renderFoodList(); updateAll();
-</script>
-</body>
-</html>
-
-populateCats(); syncLabel(); renderFoodList(); updateAll();
+populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
 </script>
 </body>
 </html>
