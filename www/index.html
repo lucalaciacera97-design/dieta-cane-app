@@ -15,14 +15,8 @@
   }
   *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
   html, body {
-    margin: 0;
-    width: 100%;
-    max-width: 100%;
-    min-height: 100dvh;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: clip;
-    line-height: 1.4;
+    margin: 0; width: 100%; max-width: 100%; min-height: 100dvh;
+    background: var(--bg); color: var(--text); overflow-x: clip; line-height: 1.4;
   }
   body {
     padding:
@@ -35,114 +29,47 @@
   h1 { font-size: 1.25rem; }
   h2 { font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px; }
   .topbar {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto 12px auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    min-width: 0;
+    width: 100%; max-width: 1440px; margin: 0 auto 12px auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; min-width: 0;
   }
-  .topbar-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    min-width: 0;
-    max-width: 100%;
-  }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
   .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 18px;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    min-width: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 18px; width: 100%; max-width: 1440px; margin: 0 auto; min-width: 0;
   }
   .grid > div { min-width: 0; max-width: 100%; }
   @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px;
-    margin-bottom: 14px;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: clip;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px; margin-bottom: 14px; min-width: 0; max-width: 100%; overflow-x: clip;
   }
-  .row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    margin-bottom: 10px;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1 1 130px;
-    min-width: 0;
-    max-width: 100%;
-  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; min-width: 0; max-width: 100%; }
+  .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 130px; min-width: 0; max-width: 100%; }
   label { font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
   input, select, button {
-    background: var(--panel-alt);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 9px 11px;
-    font-size: 0.92rem;
-    min-width: 0;
-    max-width: 100%;
+    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 11px; font-size: 0.92rem; min-width: 0; max-width: 100%;
   }
-  button {
-    cursor: pointer;
-    background: var(--accent);
-    border-color: var(--accent);
-    font-weight: 600;
-    touch-action: manipulation;
-  }
+  .grams-input { width: 82px; padding: 5px 7px; font-size: 0.84rem; }
+  button { cursor: pointer; background: var(--accent); border-color: var(--accent); font-weight: 600; touch-action: manipulation; }
   button.secondary { background: var(--panel-alt); border-color: var(--border); }
   button.small { padding: 6px 9px; font-size: 0.8rem; }
   button.danger { background: #7f1d1d; border-color: #991b1b; padding: 6px 10px; font-size: 0.82rem; }
-  .table-wrap {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  table { width: 100%; min-width: 360px; border-collapse: collapse; font-size: 0.84rem; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; min-width: 390px; border-collapse: collapse; font-size: 0.84rem; }
   th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   th { color: var(--muted); font-weight: 500; }
   .kpi-box {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    background: var(--panel-alt);
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    min-width: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    background: var(--panel-alt); padding: 12px; border-radius: 6px; border: 1px solid var(--border); min-width: 0;
   }
   @media (min-width: 600px) { .kpi-box { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .kpi { min-width: 0; }
   .kpi .val { font-size: 1.25rem; font-weight: 700; }
   .kpi .lbl { font-size: 0.75rem; color: var(--muted); }
   .nut-row {
-    display: grid;
-    grid-template-columns: 165px minmax(0, 1fr) 175px 72px;
-    gap: 8px;
-    align-items: center;
-    padding: 6px 0;
-    border-bottom: 1px solid #262c34;
-    font-size: 0.82rem;
-    min-width: 0;
+    display: grid; grid-template-columns: 165px minmax(0, 1fr) 175px 72px;
+    gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #262c34; font-size: 0.82rem; min-width: 0;
   }
   @media (max-width: 640px) {
     .nut-row { grid-template-columns: minmax(0, 1fr) 72px; gap: 4px 8px; }
@@ -156,50 +83,12 @@
   .badge.low { background: rgba(234,179,8,0.18); color: #facc15; }
   .badge.bad { background: rgba(239,68,68,0.2); color: #f87171; }
   .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere; }
-  .selected-pill {
-    padding: 8px 10px;
-    border-radius: 6px;
-    background: var(--panel-alt);
-    border: 1px solid var(--accent);
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-    overflow-wrap: anywhere;
-  }
-  .list-box {
-    max-height: 220px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: #15191d;
-    width: 100%;
-    max-width: 100%;
-  }
-  .item-btn {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid #232930;
-    border-radius: 0;
-    padding: 9px 10px;
-    text-align: left;
-    font-weight: 500;
-  }
+  .selected-pill { padding: 8px 10px; border-radius: 6px; background: var(--panel-alt); border: 1px solid var(--accent); font-size: 0.9rem; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .list-box { max-height: 220px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 6px; background: #15191d; width: 100%; max-width: 100%; }
+  .item-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; background: transparent; border: 0; border-bottom: 1px solid #232930; border-radius: 0; padding: 9px 10px; text-align: left; font-weight: 500; }
   .item-btn > span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .item-btn.active { background: rgba(59,130,246,0.22); }
-  .history-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-    min-width: 0;
-  }
+  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; min-width: 0; }
   .history-item > div:first-child { min-width: 0; flex: 1 1 220px; overflow-wrap: anywhere; }
   .history-item:last-child { border-bottom: 0; }
   .history-meta { font-size: 0.76rem; color: var(--muted); }
@@ -229,6 +118,15 @@
           <label>Peso (kg)</label>
           <input type="number" id="dogWeight" value="20" step="0.5" min="1" oninput="updateAll()">
         </div>
+        <div class="field">
+          <label>Pasti al giorno</label>
+          <select id="mealsPerDay" onchange="updateAll()">
+            <option value="1">1 pasto</option>
+            <option value="2">2 pasti</option>
+            <option value="3" selected>3 pasti</option>
+            <option value="4">4 pasti</option>
+          </select>
+        </div>
         <div class="field" style="flex:2 1 220px;">
           <label>Livello di Attività / Stato (MER)</label>
           <select id="dogActivity" onchange="updateAll()">
@@ -241,10 +139,10 @@
         </div>
       </div>
       <div class="kpi-box">
-        <div class="kpi"><div class="val" id="rerVal">0</div><div class="lbl">RER (kcal)</div></div>
-        <div class="kpi"><div class="val" id="merVal">0</div><div class="lbl">MER target (kcal)</div></div>
-        <div class="kpi"><div class="val" id="recKcal">0</div><div class="lbl">Ricetta (kcal)</div></div>
-        <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura MER</div></div>
+        <div class="kpi"><div class="val" id="merDayVal">0</div><div class="lbl">MER giorno (kcal)</div></div>
+        <div class="kpi"><div class="val" id="merMealVal">0</div><div class="lbl">Target pasto (kcal)</div></div>
+        <div class="kpi"><div class="val" id="recKcal">0</div><div class="lbl">Pasto attuale (kcal)</div></div>
+        <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura pasto</div></div>
       </div>
     </div>
 
@@ -305,7 +203,7 @@
     </div>
 
     <div class="card">
-      <h2>2. Componi la Razione Giornaliera</h2>
+      <h2>2. Componi il Singolo Pasto</h2>
       <div class="selected-pill">Selezionato: <b id="selectedLabel">-</b></div>
 
       <div class="row">
@@ -324,13 +222,13 @@
           <label>Grammi (g)</label>
           <input type="number" id="foodGrams" value="100" min="0.1" step="1" inputmode="decimal">
         </div>
-        <button type="button" onclick="addIngredient()">Aggiungi alla ricetta</button>
+        <button type="button" onclick="addIngredient()">Aggiungi al pasto</button>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Alimento</th><th>Categoria</th><th>g</th><th>kcal</th><th></th></tr>
+            <tr><th>Alimento</th><th>Categoria</th><th>g (editabile)</th><th>kcal</th><th></th></tr>
           </thead>
           <tbody id="recipeBody"></tbody>
         </table>
@@ -339,12 +237,12 @@
       <div class="row" style="margin-top:12px;">
         <div class="field" style="flex:2 1 220px;">
           <label>Nome ricetta da salvare nello storico</label>
-          <input type="text" id="recipeNameInput" placeholder="Es. Giorno Pollo + Riso 20kg">
+          <input type="text" id="recipeNameInput" placeholder="Es. Pasto Pollo + Riso 20kg">
         </div>
         <button type="button" onclick="saveRecipeToHistory()">Salva nello storico</button>
       </div>
       <div class="status-msg" id="statusMsg"></div>
-      <p class="note"><b>MyPetPrime</b>: scalato per <b>100 g</b> dai valori in etichetta (1 misurino = 5 g). I target FEDIAF per i micronutrienti extra (colina, taurina, B-complex, Mn) sono riferimenti pratici scalati sul MER giornaliero.</p>
+      <p class="note"><b>Carbonato di Calcio</b>: 36.000 mg Ca, 4 mg Zn per 100 g. <b>MyPetPrime</b>: scalato per 100 g dall'etichetta.</p>
     </div>
 
     <div class="card">
@@ -354,9 +252,9 @@
   </div>
 
   <div class="card">
-    <h2 id="fediafHeading">4. Monitoraggio FEDIAF (scalato su MER giornaliero)</h2>
+    <h2 id="fediafHeading">4. Monitoraggio FEDIAF (riferimento per pasto singolo)</h2>
     <div id="fediafResults"></div>
-    <p class="note">Tutti i limiti minimi e massimi FEDIAF sono scalati per <b>MER / 1000 kcal</b>. Il rapporto <b>Ca:P</b> resta adimensionale (target 1.0–2.0).</p>
+    <p class="note">Tutti i target FEDIAF sono scalati per <b>MER giornaliero / numero pasti</b> (valori di riferimento per pasto singolo). Il rapporto <b>Ca:P</b> resta adimensionale (target 1.0–2.0).</p>
   </div>
 </div>
 
@@ -381,13 +279,16 @@ const MYPETPRIME_100G = {
   omega: 0
 };
 
-const MYPETPRIME_5G = Object.fromEntries(
-  Object.entries(MYPETPRIME_100G).map(([k, v]) => {
-    if (k === "name") return [k, "MyPetPrime (1 misurino = 5g)"];
-    if (k === "cat") return [k, v];
-    return [k, v / 20];
-  })
-);
+const CALCIO_CARBONATO_100G = {
+  name: "Carbonato di Calcio",
+  cat: "INTEGRATORI",
+  kcal: 0, prot: 0, fat: 0, ca: 36000, p: 0, na: 0, k: 0, mg: 0,
+  fe: 0, cu: 0, zn: 4, mn: 0, se: 0, i: 0,
+  vitA: 0, vitD: 0, vitE: 0, vitC: 0,
+  chol: 0, taur: 0,
+  b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0,
+  omega: 0
+};
 
 const BASE_FOODS = [
   { name: "Petto di Pollo", cat: "CARNE — Pollame", kcal: 100, prot: 23.3, fat: 0.8, ca: 4, p: 210, na: 38, k: 370, mg: 27, fe: 0.4, cu: 0.04, zn: 0.7, mn: 0.02, se: 18, i: 3, vitA: 10, vitD: 4, vitE: 0.3, vitC: 0, chol: 85, taur: 12, b1: 0.07, b2: 0.12, b3: 11.5, b5: 0.9, b6: 0.6, b9: 4, biot: 1, b12: 0.3, omega: 20 },
@@ -434,11 +335,10 @@ const BASE_FOODS = [
   { name: "Olio di Girasole", cat: "OLI e GRASSI", kcal: 899, prot: 0, fat: 99.9, ca: 0, p: 0, na: 0, k: 0, mg: 0, fe: 0, cu: 0, zn: 0, mn: 0, se: 0, i: 0, vitA: 0, vitD: 0, vitE: 68.0, vitC: 0, chol: 0, taur: 0, b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0, omega: 0 },
   { name: "Olio di Salmone", cat: "OLI e GRASSI", kcal: 900, prot: 0, fat: 100, ca: 0, p: 0, na: 0, k: 0, mg: 0, fe: 0, cu: 0, zn: 0, mn: 0, se: 0, i: 0, vitA: 0, vitD: 400, vitE: 0, vitC: 0, chol: 0, taur: 0, b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0, omega: 28000 },
   { name: "Olio EVO", cat: "OLI e GRASSI", kcal: 899, prot: 0, fat: 99.9, ca: 0, p: 0, na: 0, k: 0, mg: 0, fe: 0, cu: 0, zn: 0, mn: 0, se: 0, i: 0, vitA: 0, vitD: 0, vitE: 22.4, vitC: 0, chol: 0, taur: 0, b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0, omega: 0 },
-  { name: "Carbonato di Calcio", cat: "INTEGRATORI", kcal: 0, prot: 0, fat: 0, ca: 36000, p: 0, na: 0, k: 0, mg: 0, fe: 0, cu: 0, zn: 0, mn: 0, se: 0, i: 0, vitA: 0, vitD: 0, vitE: 0, vitC: 0, chol: 0, taur: 0, b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0, omega: 0 },
   { name: "Sale iodato", cat: "INTEGRATORI", kcal: 0, prot: 0, fat: 0, ca: 0, p: 0, na: 38758, k: 0, mg: 0, fe: 0, cu: 0, zn: 0, mn: 0, se: 0, i: 3000, vitA: 0, vitD: 0, vitE: 0, vitC: 0, chol: 0, taur: 0, b1: 0, b2: 0, b3: 0, b5: 0, b6: 0, b9: 0, biot: 0, b12: 0, omega: 0 }
 ];
 
-const DEFAULT_DB = [...BASE_FOODS, MYPETPRIME_100G, MYPETPRIME_5G];
+const DEFAULT_DB = [...BASE_FOODS, CALCIO_CARBONATO_100G, MYPETPRIME_100G];
 
 const FEDIAF = [
   { key: "prot", label: "Proteine", unit: "g", min: 52.1, max: null },
@@ -472,9 +372,9 @@ const FEDIAF = [
   { key: "omega", label: "EPA + DHA", unit: "mg", min: 100, max: null }
 ];
 
-const DB_KEY = "dogDietDB_v7";
-const RECIPE_KEY = "dogDietRecipe_v7";
-const HISTORY_KEY = "dogDietHistory_v7";
+const DB_KEY = "dogDietDB_v8";
+const RECIPE_KEY = "dogDietRecipe_v8";
+const HISTORY_KEY = "dogDietHistory_v8";
 
 function normalizeFood(row) {
   const base = { ...zeroNutrients(), name: String(row.name || "Alimento"), cat: String(row.cat || "CARNE — Altre") };
@@ -483,20 +383,21 @@ function normalizeFood(row) {
 }
 
 function normalizeDB(list) {
-  const arr = Array.isArray(list) && list.length ? list.map(normalizeFood) : DEFAULT_DB.map(normalizeFood);
+  const arr = (Array.isArray(list) && list.length ? list.map(normalizeFood) : DEFAULT_DB.map(normalizeFood))
+    .filter(d => d.name !== "MyPetPrime (1 misurino = 5g)");
   const syncSpecial = (item) => {
     const idx = arr.findIndex(d => d.name === item.name);
     if (idx >= 0) arr[idx] = normalizeFood(item);
     else arr.push(normalizeFood(item));
   };
+  syncSpecial(CALCIO_CARBONATO_100G);
   syncSpecial(MYPETPRIME_100G);
-  syncSpecial(MYPETPRIME_5G);
   return arr;
 }
 
 let db = normalizeDB(JSON.parse(localStorage.getItem(DB_KEY) || "null"));
-let recipe = JSON.parse(localStorage.getItem(RECIPE_KEY) || localStorage.getItem("dogDietRecipe_v6") || "[]");
-let historyList = JSON.parse(localStorage.getItem(HISTORY_KEY) || localStorage.getItem("dogDietHistory_v6") || "[]");
+let recipe = JSON.parse(localStorage.getItem(RECIPE_KEY) || localStorage.getItem("dogDietRecipe_v7") || "[]");
+let historyList = JSON.parse(localStorage.getItem(HISTORY_KEY) || localStorage.getItem("dogDietHistory_v7") || "[]");
 let selectedIdx = 0;
 
 function setStatus(msg) { document.getElementById("statusMsg").textContent = msg || ""; }
@@ -550,6 +451,14 @@ function addIngredient() {
   updateAll();
 }
 
+function updateIngredientGrams(i, val) {
+  const g = parseFloat(val);
+  if (isNaN(g) || g < 0) return;
+  recipe[i].grams = g;
+  saveRecipe();
+  updateAll(true);
+}
+
 function removeIngredient(i) { recipe.splice(i, 1); saveRecipe(); updateAll(); }
 function resetRecipe() { recipe = []; saveRecipe(); updateAll(); setStatus("Ricetta svuotata."); }
 function resetDB() {
@@ -600,9 +509,11 @@ function getRecipeIngredient(entry) {
 function computeTotalsAndTargets() {
   const w = parseFloat(document.getElementById("dogWeight").value) || 20;
   const m = parseFloat(document.getElementById("dogActivity").value) || 1.4;
+  const meals = Math.max(1, parseInt(document.getElementById("mealsPerDay").value, 10) || 3);
   const rer = 70 * Math.pow(w, 0.75);
-  const mer = rer * m;
-  const scale = mer / 1000;
+  const merDay = rer * m;
+  const merMeal = merDay / meals;
+  const scaleMeal = merMeal / 1000;
 
   const totals = zeroNutrients();
   const rows = [];
@@ -611,9 +522,10 @@ function computeTotalsAndTargets() {
     const resolved = getRecipeIngredient(entry);
     if (!resolved) return;
     const { food: f } = resolved;
-    const factor = entry.grams / 100;
+    const grams = parseFloat(entry.grams) || 0;
+    const factor = grams / 100;
     NUT_KEYS.forEach(k => totals[k] += (f[k] || 0) * factor);
-    rows.push({ i, food: f, grams: entry.grams, kcal: (f.kcal || 0) * factor });
+    rows.push({ i, food: f, grams, kcal: (f.kcal || 0) * factor });
   });
 
   const nutrients = FEDIAF.map(n => {
@@ -622,10 +534,10 @@ function computeTotalsAndTargets() {
       return { ...n, val, minScaled: n.min, maxScaled: n.max };
     }
     const val = totals[n.key] || 0;
-    return { ...n, val, minScaled: n.min * scale, maxScaled: n.max != null ? n.max * scale : null };
+    return { ...n, val, minScaled: n.min * scaleMeal, maxScaled: n.max != null ? n.max * scaleMeal : null };
   });
 
-  return { w, m, rer, mer, scale, totals, rows, nutrients };
+  return { w, m, meals, rer, merDay, merMeal, scaleMeal, totals, rows, nutrients };
 }
 
 function saveRecipeToHistory() {
@@ -634,15 +546,16 @@ function saveRecipeToHistory() {
   const customName = document.getElementById("recipeNameInput").value.trim();
   const entry = {
     id: Date.now(),
-    name: customName || `Ricetta ${new Date().toLocaleDateString("it-IT")} (${Math.round(calc.totals.kcal)} kcal)`,
+    name: customName || `Pasto ${new Date().toLocaleDateString("it-IT")} (${Math.round(calc.totals.kcal)} kcal)`,
     date: new Date().toLocaleString("it-IT"),
     weight: calc.w,
     activity: calc.m,
-    mer: Math.round(calc.mer),
+    meals: calc.meals,
+    mer: Math.round(calc.merDay),
     kcal: Math.round(calc.totals.kcal),
     items: recipe.map(r => {
       const res = getRecipeIngredient(r);
-      return { name: res ? res.food.name : r.name, grams: r.grams };
+      return { name: res ? res.food.name : r.name, grams: parseFloat(r.grams) || 0 };
     })
   };
   historyList.unshift(entry);
@@ -658,9 +571,10 @@ function loadHistoryEntry(id) {
   if (!entry) return;
   document.getElementById("dogWeight").value = entry.weight;
   document.getElementById("dogActivity").value = String(entry.activity);
+  if (entry.meals) document.getElementById("mealsPerDay").value = String(entry.meals);
   recipe = entry.items.map(it => {
     const idx = db.findIndex(d => d.name === it.name);
-    return { name: it.name, idx: idx >= 0 ? idx : 0, grams: it.grams };
+    return { name: it.name, idx: idx >= 0 ? idx : 0, grams: parseFloat(it.grams) || 0 };
   });
   saveRecipe();
   updateAll();
@@ -683,7 +597,7 @@ function renderHistory() {
     <div class="history-item">
       <div>
         <div><b>${h.name}</b></div>
-        <div class="history-meta">${h.date} · Cane ${h.weight} kg · MER ${h.mer} kcal · Ricetta ${h.kcal} kcal (${h.items.length} ingredienti)</div>
+        <div class="history-meta">${h.date} · Cane ${h.weight} kg · ${h.meals || 3} pasti · Pasto ${h.kcal} kcal (${h.items.length} ingredienti)</div>
       </div>
       <div style="display:flex;gap:6px;">
         <button type="button" class="secondary small" onclick="loadHistoryEntry(${h.id})">Carica</button>
@@ -698,21 +612,35 @@ function fmtNum(v) {
   return Math.abs(v) < 10 ? v.toFixed(2) : Math.round(v);
 }
 
-function updateAll() {
-  const { rer, mer, totals, rows, nutrients } = computeTotalsAndTargets();
-  const tbody = document.getElementById("recipeBody");
-  tbody.innerHTML = "";
-  rows.forEach(r => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${r.food.name}</td><td style="color:var(--muted);">${r.food.cat}</td><td>${r.grams}</td><td>${Math.round(r.kcal)}</td><td style="text-align:right;"><button type="button" class="danger" onclick="removeIngredient(${r.i})">✕</button></td>`;
-    tbody.appendChild(tr);
-  });
+function updateAll(skipTableRebuild = false) {
+  const { meals, merDay, merMeal, totals, rows, nutrients } = computeTotalsAndTargets();
 
-  document.getElementById("rerVal").textContent = Math.round(rer);
-  document.getElementById("merVal").textContent = Math.round(mer);
+  if (!skipTableRebuild) {
+    const tbody = document.getElementById("recipeBody");
+    tbody.innerHTML = "";
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.food.name}</td>
+        <td style="color:var(--muted);">${r.food.cat}</td>
+        <td><input type="number" class="grams-input" value="${r.grams}" min="0" step="0.5" inputmode="decimal" oninput="updateIngredientGrams(${r.i}, this.value)"></td>
+        <td class="row-kcal">${Math.round(r.kcal)}</td>
+        <td style="text-align:right;"><button type="button" class="danger" onclick="removeIngredient(${r.i})">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  } else {
+    const kcalCells = document.querySelectorAll("#recipeBody .row-kcal");
+    rows.forEach((r, idx) => {
+      if (kcalCells[idx]) kcalCells[idx].textContent = Math.round(r.kcal);
+    });
+  }
+
+  document.getElementById("merDayVal").textContent = Math.round(merDay);
+  document.getElementById("merMealVal").textContent = Math.round(merMeal);
   document.getElementById("recKcal").textContent = Math.round(totals.kcal);
-  document.getElementById("recPct").textContent = mer > 0 ? Math.round((totals.kcal / mer) * 100) + "%" : "0%";
-  document.getElementById("fediafHeading").textContent = `4. Monitoraggio FEDIAF (target giornaliero su ${Math.round(mer)} kcal)`;
+  document.getElementById("recPct").textContent = merMeal > 0 ? Math.round((totals.kcal / merMeal) * 100) + "%" : "0%";
+  document.getElementById("fediafHeading").textContent = `4. Monitoraggio FEDIAF (pasto singolo su ${Math.round(merMeal)} kcal · ${meals} pasti/gg)`;
 
   const res = document.getElementById("fediafResults");
   res.innerHTML = "";
@@ -725,7 +653,7 @@ function updateAll() {
     } else if (n.minScaled === 0 && (n.maxScaled == null)) {
       cls = "ok"; txt = "INFO"; col = "var(--accent)";
     } else {
-      if (totals.kcal === 0) { cls = "low"; txt = "-"; col = "var(--border)"; }
+      if (totals.kcal === 0 && totals.ca === 0 && totals.fe === 0) { cls = "low"; txt = "-"; col = "var(--border)"; }
       else if (n.val < n.minScaled) { cls = "low"; txt = "BASSO"; col = "var(--warn)"; }
       else if (n.maxScaled != null && n.val > n.maxScaled) { cls = "bad"; txt = "ALTO"; col = "var(--bad)"; }
     }
@@ -746,14 +674,14 @@ function exportRecipe() {
   if (typeof XLSX !== "undefined") {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(calc.rows.map(r => ({
-      Alimento: r.food.name, Categoria: r.food.cat, Grammi: r.grams, Kcal: Math.round(r.kcal)
+      Alimento: r.food.name, Categoria: r.food.cat, Grammi: r.grams, Kcal: Math.round(r.kcal), Pasti_Giorno: calc.meals
     }))), "Ricetta");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(calc.nutrients.map(n => ({
-      Nutriente: n.label, Unita: n.unit, Totale_Giornaliero: Number(n.val.toFixed(2)),
-      Target_Min_MER: Number(n.minScaled.toFixed(2)), Target_Max_MER: n.maxScaled != null ? Number(n.maxScaled.toFixed(2)) : ""
-    }))), "FEDIAF_MER");
+      Nutriente: n.label, Unita: n.unit, Totale_Pasto: Number(n.val.toFixed(2)),
+      Target_Min_Pasto: Number(n.minScaled.toFixed(2)), Target_Max_Pasto: n.maxScaled != null ? Number(n.maxScaled.toFixed(2)) : ""
+    }))), "FEDIAF_Pasto");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(historyList.map(h => ({
-      Nome: h.name, Data: h.date, Peso_kg: h.weight, MER_kcal: h.mer, Kcal_Ricetta: h.kcal,
+      Nome: h.name, Data: h.date, Peso_kg: h.weight, Pasti_Giorno: h.meals || 3, MER_kcal: h.mer, Kcal_Pasto: h.kcal,
       Ingredienti: h.items.map(i => `${i.name} (${i.grams}g)`).join("; ")
     }))), "Storico");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db), "Database_Alimenti");
@@ -763,8 +691,8 @@ function exportRecipe() {
   }
 
   const csvRows = [
-    ["Alimento", "Categoria", "Grammi", "Kcal"],
-    ...calc.rows.map(r => [r.food.name, r.food.cat, r.grams, Math.round(r.kcal)])
+    ["Alimento", "Categoria", "Grammi", "Kcal", "Pasti_Giorno"],
+    ...calc.rows.map(r => [r.food.name, r.food.cat, r.grams, Math.round(r.kcal), calc.meals])
   ];
   const csv = csvRows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
@@ -790,6 +718,7 @@ function importRecipeFile(e) {
         if (Array.isArray(d.history)) { historyList = d.history; saveHistory(); }
         if (d.weight) document.getElementById("dogWeight").value = d.weight;
         if (d.activity) document.getElementById("dogActivity").value = String(d.activity);
+        if (d.meals) document.getElementById("mealsPerDay").value = String(d.meals);
         selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
         setStatus("Ricetta importata.");
       } catch { alert("File non valido."); }
@@ -807,6 +736,8 @@ function importRecipeFile(e) {
         const sheetName = wb.Sheets["Ricetta"] ? "Ricetta" : wb.SheetNames[0];
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName]);
         if (rows.length) {
+          const firstMeals = parseInt(rows[0].Pasti_Giorno, 10);
+          if (firstMeals >= 1 && firstMeals <= 8) document.getElementById("mealsPerDay").value = String(firstMeals);
           recipe = rows.map(row => {
             const name = String(row.Alimento || row.name || "");
             const grams = parseFloat(row.Grammi ?? row.grams ?? 0);
@@ -821,7 +752,7 @@ function importRecipeFile(e) {
             historyList = hRows.map((row, idx) => ({
               id: Date.now() + idx, name: String(row.Nome || `Ricetta ${idx + 1}`),
               date: String(row.Data || ""), weight: +row.Peso_kg || 20, activity: 1.4,
-              mer: +row.MER_kcal || 0, kcal: +row.Kcal_Ricetta || 0,
+              meals: +row.Pasti_Giorno || 3, mer: +row.MER_kcal || 0, kcal: +row.Kcal_Pasto || +row.Kcal_Ricetta || 0,
               items: String(row.Ingredienti || "").split(";").map(s => s.trim()).filter(Boolean).map(part => {
                 const m = part.match(/^(.*)\s*\(([0-9.]+)g\)$/);
                 return m ? { name: m[1].trim(), grams: parseFloat(m[2]) } : { name: part, grams: 100 };
