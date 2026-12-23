@@ -1,9 +1,10 @@
-const CACHE = "dieta-cane-fediaf-v7";
+const CACHE = "dieta-cane-fediaf-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json"
-  // Aggiungi "./icon-192.png", "./icon-512.png" solo se esistono davvero in www/
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
