@@ -29,17 +29,30 @@
   h1 { font-size: 1.25rem; }
   h2 { font-size: 1.05rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px; }
   h3 { font-size: 0.95rem; color: #93c5fd; margin-top: 12px; }
+  .app-shell { width: 100%; max-width: 1120px; margin: 0 auto; min-width: 0; }
   .topbar {
-    width: 100%; max-width: 1440px; margin: 0 auto 12px auto;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; min-width: 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 10px; margin-bottom: 10px; min-width: 0;
   }
   .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
-  .grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 18px; width: 100%; max-width: 1440px; margin: 0 auto; min-width: 0;
+
+  /* Barra schede stile MyFitnessPal */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
   }
-  .grid > div { min-width: 0; max-width: 100%; }
-  @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .tab-btn {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    border-bottom: 0; border-radius: 8px 8px 0 0; padding: 9px 14px;
+    font-size: 0.88rem; font-weight: 600; white-space: nowrap; flex: 0 0 auto;
+  }
+  .tab-btn.active {
+    background: var(--panel-alt); color: var(--text); border-color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .tab-panel { display: none; min-width: 0; }
+  .tab-panel.active { display: block; }
+
   .card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
     padding: 14px; margin-bottom: 14px; min-width: 0; max-width: 100%; overflow-x: clip;
@@ -69,8 +82,8 @@
   .kpi .val { font-size: 1.25rem; font-weight: 700; }
   .kpi .lbl { font-size: 0.75rem; color: var(--muted); }
   .nut-row {
-    display: grid; grid-template-columns: 165px minmax(0, 1fr) 175px 72px;
-    gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #262c34; font-size: 0.82rem; min-width: 0;
+    display: grid; grid-template-columns: 175px minmax(0, 1fr) 185px 72px;
+    gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid #262c34; font-size: 0.84rem; min-width: 0;
   }
   @media (max-width: 640px) {
     .nut-row { grid-template-columns: minmax(0, 1fr) 72px; gap: 4px 8px; }
@@ -90,14 +103,14 @@
   }
   .suggest-box {
     border: 1px solid var(--border); background: var(--panel-alt);
-    border-radius: 6px; padding: 10px 12px; font-size: 0.83rem; margin-bottom: 12px;
+    border-radius: 6px; padding: 10px 12px; font-size: 0.84rem; margin-bottom: 12px;
   }
   .selected-pill { padding: 8px 10px; border-radius: 6px; background: var(--panel-alt); border: 1px solid var(--accent); font-size: 0.9rem; margin-bottom: 8px; overflow-wrap: anywhere; }
-  .list-box { max-height: 220px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 6px; background: #15191d; width: 100%; max-width: 100%; }
+  .list-box { max-height: 250px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 6px; background: #15191d; width: 100%; max-width: 100%; }
   .item-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; background: transparent; border: 0; border-bottom: 1px solid #232930; border-radius: 0; padding: 9px 10px; text-align: left; font-weight: 500; }
   .item-btn > span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .item-btn.active { background: rgba(59,130,246,0.22); }
-  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; min-width: 0; }
+  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; min-width: 0; }
   .history-item > div:first-child { min-width: 0; flex: 1 1 220px; overflow-wrap: anywhere; }
   .history-item:last-child { border-bottom: 0; }
   .history-meta { font-size: 0.76rem; color: var(--muted); }
@@ -135,114 +148,64 @@
 </head>
 <body>
 
-<div class="topbar">
-  <h1>Calcolatore Dieta Cane — FEDIAF</h1>
-  <div class="topbar-actions">
-    <button type="button" class="secondary" onclick="toggleAddModal()">+ Crea Alimento</button>
-    <button type="button" class="secondary" onclick="openVetReport()">Report PDF Vet</button>
-    <button type="button" class="secondary" onclick="exportRecipe()">Esporta ricetta</button>
-    <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">Importa ricetta</button>
-    <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.json,application/json" style="display:none" onchange="importRecipeFile(event)">
-    <button type="button" class="secondary" onclick="resetDB()">Reset DB</button>
-    <button type="button" class="secondary" onclick="resetRecipe()">Svuota</button>
+<div class="app-shell">
+  <div class="topbar">
+    <h1>Calcolatore Dieta Cane — FEDIAF</h1>
+    <div class="topbar-actions">
+      <button type="button" class="secondary" onclick="openVetReport()">Report PDF Vet</button>
+      <button type="button" class="secondary" onclick="exportRecipe()">Esporta</button>
+      <button type="button" class="secondary" onclick="document.getElementById('importFile').click()">Importa</button>
+      <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.json,application/json" style="display:none" onchange="importRecipeFile(event)">
+      <button type="button" class="secondary" onclick="resetRecipe()">Svuota</button>
+    </div>
   </div>
-</div>
 
-<div class="grid">
-  <div>
-    <div class="card">
-      <h2>1. Profilo del Cane & Fabbisogno</h2>
-      <div class="row">
-        <div class="field">
-          <label>Peso (kg)</label>
-          <input type="number" id="dogWeight" value="20" step="0.5" min="1" oninput="updateAll()">
-        </div>
-        <div class="field">
-          <label>Pasti al giorno</label>
-          <select id="mealsPerDay" onchange="updateAll()">
-            <option value="1">1 pasto</option>
-            <option value="2">2 pasti</option>
-            <option value="3" selected>3 pasti</option>
-            <option value="4">4 pasti</option>
-          </select>
-        </div>
-        <div class="field" style="flex:2 1 220px;">
-          <label>Livello di Attività / Stato (MER)</label>
-          <select id="dogActivity" onchange="updateAll()">
-            <option value="1.2">1.2 — Bassa / Tendenza a ingrassare</option>
-            <option value="1.4" selected>1.4 — Adulto sterilizzato / Attività normale</option>
-            <option value="1.6">1.6 — Adulto intero / Attività moderata</option>
-            <option value="1.8">1.8 — Molto attivo (escursioni lunghe)</option>
-            <option value="2.2">2.2 — Cane da lavoro intenso</option>
-          </select>
-        </div>
+  <div class="card" style="padding:12px 14px; margin-bottom:10px;">
+    <div class="row" style="margin-bottom:10px;">
+      <div class="field">
+        <label>Peso (kg)</label>
+        <input type="number" id="dogWeight" value="20" step="0.5" min="1" oninput="updateAll()">
       </div>
-      <div class="kpi-box">
-        <div class="kpi"><div class="val" id="merDayVal">0</div><div class="lbl">MER giorno (kcal)</div></div>
-        <div class="kpi"><div class="val" id="merMealVal">0</div><div class="lbl">Target pasto (kcal)</div></div>
-        <div class="kpi"><div class="val" id="recKcal">0</div><div class="lbl">Pasto attuale (kcal)</div></div>
-        <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura pasto</div></div>
+      <div class="field">
+        <label>Pasti al giorno</label>
+        <select id="mealsPerDay" onchange="updateAll()">
+          <option value="1">1 pasto</option>
+          <option value="2">2 pasti</option>
+          <option value="3" selected>3 pasti</option>
+          <option value="4">4 pasti</option>
+        </select>
+      </div>
+      <div class="field" style="flex:2 1 220px;">
+        <label>Livello di Attività / Stato (MER)</label>
+        <select id="dogActivity" onchange="updateAll()">
+          <option value="1.2">1.2 — Bassa / Tendenza a ingrassare</option>
+          <option value="1.4" selected>1.4 — Adulto sterilizzato / Attività normale</option>
+          <option value="1.6">1.6 — Adulto intero / Attività moderata</option>
+          <option value="1.8">1.8 — Molto attivo (escursioni lunghe)</option>
+          <option value="2.2">2.2 — Cane da lavoro intenso</option>
+        </select>
       </div>
     </div>
-
-    <div class="card" id="addFoodCard" style="display:none; border-color: var(--accent);">
-      <h2>Crea Nuovo Alimento / Integratore (valori per 100 g)</h2>
-      <div class="row">
-        <div class="field" style="flex:2 1 220px;"><label>Nome *</label><input type="text" id="cfName" placeholder="Es. Tacchino coscia cotta"></div>
-        <div class="field"><label>Categoria</label>
-          <select id="cfCat">
-            <option>CARNE — Pollame</option><option>CARNE — Maiale</option><option>CARNE — Ovini</option>
-            <option>CARNE — Bovino</option><option>CARNE — Altre</option><option>PESCE</option>
-            <option>CEREALI</option><option>VERDURE</option><option>FORMAGGI e UOVA</option>
-            <option>OLI e GRASSI</option><option>INTEGRATORI</option>
-          </select>
-        </div>
-        <div class="field"><label>kcal</label><input type="number" id="cfKcal" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Prot (g)</label><input type="number" id="cfProt" value="0" step="0.1"></div>
-        <div class="field"><label>Grassi (g)</label><input type="number" id="cfFat" value="0" step="0.1"></div>
-        <div class="field"><label>Ca (mg)</label><input type="number" id="cfCa" value="0" step="0.1"></div>
-        <div class="field"><label>P (mg)</label><input type="number" id="cfP" value="0" step="0.1"></div>
-        <div class="field"><label>Na (mg)</label><input type="number" id="cfNa" value="0" step="0.1"></div>
-        <div class="field"><label>K (mg)</label><input type="number" id="cfK" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Mg (mg)</label><input type="number" id="cfMg" value="0" step="0.1"></div>
-        <div class="field"><label>Fe (mg)</label><input type="number" id="cfFe" value="0" step="0.01"></div>
-        <div class="field"><label>Cu (mg)</label><input type="number" id="cfCu" value="0" step="0.01"></div>
-        <div class="field"><label>Zn (mg)</label><input type="number" id="cfZn" value="0" step="0.01"></div>
-        <div class="field"><label>Mn (mg)</label><input type="number" id="cfMn" value="0" step="0.01"></div>
-        <div class="field"><label>Se (µg)</label><input type="number" id="cfSe" value="0" step="0.1"></div>
-        <div class="field"><label>I (µg)</label><input type="number" id="cfI" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Vit A (UI)</label><input type="number" id="cfVitA" value="0" step="1"></div>
-        <div class="field"><label>Vit D (UI)</label><input type="number" id="cfVitD" value="0" step="0.1"></div>
-        <div class="field"><label>Vit E (UI)</label><input type="number" id="cfVitE" value="0" step="0.1"></div>
-        <div class="field"><label>Vit C (mg)</label><input type="number" id="cfVitC" value="0" step="0.1"></div>
-        <div class="field"><label>Colina (mg)</label><input type="number" id="cfChol" value="0" step="0.1"></div>
-        <div class="field"><label>Taurina (mg)</label><input type="number" id="cfTaur" value="0" step="0.1"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label>B1 (mg)</label><input type="number" id="cfB1" value="0" step="0.01"></div>
-        <div class="field"><label>B2 (mg)</label><input type="number" id="cfB2" value="0" step="0.01"></div>
-        <div class="field"><label>B3 (mg)</label><input type="number" id="cfB3" value="0" step="0.01"></div>
-        <div class="field"><label>B5 (mg)</label><input type="number" id="cfB5" value="0" step="0.01"></div>
-        <div class="field"><label>B6 (mg)</label><input type="number" id="cfB6" value="0" step="0.01"></div>
-        <div class="field"><label>B9 (µg)</label><input type="number" id="cfB9" value="0" step="0.1"></div>
-        <div class="field"><label>Biotina (µg)</label><input type="number" id="cfBiot" value="0" step="0.1"></div>
-        <div class="field"><label>B12 (µg)</label><input type="number" id="cfB12" value="0" step="0.01"></div>
-        <div class="field"><label>EPA+DHA (mg)</label><input type="number" id="cfOmega" value="0" step="1"></div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" onclick="saveCustomFood()">Salva nel DB</button>
-        <button type="button" class="secondary" onclick="toggleAddModal()">Annulla</button>
-      </div>
+    <div class="kpi-box">
+      <div class="kpi"><div class="val" id="merDayVal">0</div><div class="lbl">MER giorno (kcal)</div></div>
+      <div class="kpi"><div class="val" id="merMealVal">0</div><div class="lbl">Target pasto (kcal)</div></div>
+      <div class="kpi"><div class="val" id="recKcal">0</div><div class="lbl">Pasto attuale (kcal)</div></div>
+      <div class="kpi"><div class="val" id="recPct">0%</div><div class="lbl">Copertura pasto</div></div>
     </div>
+  </div>
 
+  <nav class="tabs" role="tablist" aria-label="Sezioni calcolatore">
+    <button type="button" class="tab-btn active" data-tab="diary" onclick="switchTab('diary')">Diario / Pasto</button>
+    <button type="button" class="tab-btn" data-tab="fediaf" onclick="switchTab('fediaf')">FEDIAF</button>
+    <button type="button" class="tab-btn" data-tab="prep" onclick="switchTab('prep')">Meal Prep</button>
+    <button type="button" class="tab-btn" data-tab="history" onclick="switchTab('history')">Storico</button>
+    <button type="button" class="tab-btn" data-tab="db" onclick="switchTab('db')">Database</button>
+  </nav>
+
+  <!-- SCHEDA 1: DIARIO / PASTO -->
+  <section id="tab-diary" class="tab-panel active">
     <div class="card">
-      <h2>2. Componi il Singolo Pasto</h2>
+      <h2>Componi il Singolo Pasto</h2>
       <div class="alert-box" id="riskAlertBox"></div>
       <div class="selected-pill">Selezionato: <b id="selectedLabel">-</b></div>
 
@@ -282,11 +245,24 @@
         <button type="button" onclick="saveRecipeToHistory()">Salva nello storico</button>
       </div>
       <div class="status-msg" id="statusMsg"></div>
-      <p class="note"><b>Carbonato di Calcio</b>: 36.000 mg Ca, 4 mg Zn per 100 g[cite: 12]. <b>MyPetPrime</b>: scalato per 100 g dall'etichetta.</p>
+      <p class="note"><b>Carbonato di Calcio</b>: 36.000 mg Ca, 4 mg Zn per 100 g. <b>MyPetPrime</b>: scalato per 100 g dall'etichetta.</p>
     </div>
+  </section>
 
+  <!-- SCHEDA 2: FEDIAF -->
+  <section id="tab-fediaf" class="tab-panel">
     <div class="card">
-      <h2>3. Meal Prep / Batch Cooking & Spesa</h2>
+      <h2 id="fediafHeading">Monitoraggio FEDIAF (riferimento per pasto singolo)</h2>
+      <div id="caSuggestionBox" class="suggest-box"></div>
+      <div id="fediafResults"></div>
+      <p class="note">Tutti i target FEDIAF sono scalati per <b>MER giornaliero / numero pasti</b>. Il rapporto <b>Ca:P</b> resta adimensionale (target 1.0–2.0). Strumento di supporto: la validazione finale spetta al veterinario.</p>
+    </div>
+  </section>
+
+  <!-- SCHEDA 3: MEAL PREP -->
+  <section id="tab-prep" class="tab-panel">
+    <div class="card">
+      <h2>Meal Prep / Batch Cooking & Spesa</h2>
       <div class="row">
         <div class="field" style="flex:0 1 140px;">
           <label>Giorni da preparare</label>
@@ -305,19 +281,93 @@
       <div id="mealPrepBox" class="suggest-box"></div>
       <p class="note">Gli integratori e gli oli (es. MyPetPrime, Carbonato di Calcio, Sale iodato, Olio di Salmone) vengono elencati separatamente così puoi dosarli a parte rispetto alle vaschette congelate.</p>
     </div>
+  </section>
 
+  <!-- SCHEDA 4: STORICO -->
+  <section id="tab-history" class="tab-panel">
     <div class="card">
-      <h2>4. Storico Ricette Salvate</h2>
-      <div class="list-box" style="max-height:260px;" id="historyList"></div>
+      <h2>Storico Ricette Salvate</h2>
+      <div class="list-box" style="max-height:420px;" id="historyList"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2 id="fediafHeading">5. Monitoraggio FEDIAF (riferimento per pasto singolo)</h2>
-    <div id="caSuggestionBox" class="suggest-box"></div>
-    <div id="fediafResults"></div>
-    <p class="note">Tutti i target FEDIAF sono scalati per <b>MER giornaliero / numero pasti</b>. Il rapporto <b>Ca:P</b> resta adimensionale (target 1.0–2.0). Strumento di supporto: la validazione finale spetta al veterinario.</p>
-  </div>
+  <!-- SCHEDA 5: DATABASE -->
+  <section id="tab-db" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h2 style="margin:0;border:0;padding:0;">Database Alimenti & Integratori</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" onclick="toggleAddModal()">+ Crea Alimento</button>
+          <button type="button" class="secondary" onclick="resetDB()">Reset DB</button>
+        </div>
+      </div>
+
+      <div class="card" id="addFoodCard" style="display:none; border-color: var(--accent);">
+        <h2>Crea Nuovo Alimento / Integratore (valori per 100 g)</h2>
+        <div class="row">
+          <div class="field" style="flex:2 1 220px;"><label>Nome *</label><input type="text" id="cfName" placeholder="Es. Tacchino coscia cotta"></div>
+          <div class="field"><label>Categoria</label>
+            <select id="cfCat">
+              <option>CARNE — Pollame</option><option>CARNE — Maiale</option><option>CARNE — Ovini</option>
+              <option>CARNE — Bovino</option><option>CARNE — Altre</option><option>PESCE</option>
+              <option>CEREALI</option><option>VERDURE</option><option>FORMAGGI e UOVA</option>
+              <option>OLI e GRASSI</option><option>INTEGRATORI</option>
+            </select>
+          </div>
+          <div class="field"><label>kcal</label><input type="number" id="cfKcal" value="0" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Prot (g)</label><input type="number" id="cfProt" value="0" step="0.1"></div>
+          <div class="field"><label>Grassi (g)</label><input type="number" id="cfFat" value="0" step="0.1"></div>
+          <div class="field"><label>Ca (mg)</label><input type="number" id="cfCa" value="0" step="0.1"></div>
+          <div class="field"><label>P (mg)</label><input type="number" id="cfP" value="0" step="0.1"></div>
+          <div class="field"><label>Na (mg)</label><input type="number" id="cfNa" value="0" step="0.1"></div>
+          <div class="field"><label>K (mg)</label><input type="number" id="cfK" value="0" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Mg (mg)</label><input type="number" id="cfMg" value="0" step="0.1"></div>
+          <div class="field"><label>Fe (mg)</label><input type="number" id="cfFe" value="0" step="0.01"></div>
+          <div class="field"><label>Cu (mg)</label><input type="number" id="cfCu" value="0" step="0.01"></div>
+          <div class="field"><label>Zn (mg)</label><input type="number" id="cfZn" value="0" step="0.01"></div>
+          <div class="field"><label>Mn (mg)</label><input type="number" id="cfMn" value="0" step="0.01"></div>
+          <div class="field"><label>Se (µg)</label><input type="number" id="cfSe" value="0" step="0.1"></div>
+          <div class="field"><label>I (µg)</label><input type="number" id="cfI" value="0" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Vit A (UI)</label><input type="number" id="cfVitA" value="0" step="1"></div>
+          <div class="field"><label>Vit D (UI)</label><input type="number" id="cfVitD" value="0" step="0.1"></div>
+          <div class="field"><label>Vit E (UI)</label><input type="number" id="cfVitE" value="0" step="0.1"></div>
+          <div class="field"><label>Vit C (mg)</label><input type="number" id="cfVitC" value="0" step="0.1"></div>
+          <div class="field"><label>Colina (mg)</label><input type="number" id="cfChol" value="0" step="0.1"></div>
+          <div class="field"><label>Taurina (mg)</label><input type="number" id="cfTaur" value="0" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>B1 (mg)</label><input type="number" id="cfB1" value="0" step="0.01"></div>
+          <div class="field"><label>B2 (mg)</label><input type="number" id="cfB2" value="0" step="0.01"></div>
+          <div class="field"><label>B3 (mg)</label><input type="number" id="cfB3" value="0" step="0.01"></div>
+          <div class="field"><label>B5 (mg)</label><input type="number" id="cfB5" value="0" step="0.01"></div>
+          <div class="field"><label>B6 (mg)</label><input type="number" id="cfB6" value="0" step="0.01"></div>
+          <div class="field"><label>B9 (µg)</label><input type="number" id="cfB9" value="0" step="0.1"></div>
+          <div class="field"><label>Biotina (µg)</label><input type="number" id="cfBiot" value="0" step="0.1"></div>
+          <div class="field"><label>B12 (µg)</label><input type="number" id="cfB12" value="0" step="0.01"></div>
+          <div class="field"><label>EPA+DHA (mg)</label><input type="number" id="cfOmega" value="0" step="1"></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" onclick="saveCustomFood()">Salva nel DB</button>
+          <button type="button" class="secondary" onclick="toggleAddModal()">Annulla</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>Categoria</th><th>kcal/100g</th><th>Prot</th><th>Grassi</th><th>Ca</th><th>P</th><th></th></tr>
+          </thead>
+          <tbody id="dbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="report-overlay" id="reportOverlay" onclick="if(event.target===this) closeVetReport()">
@@ -481,6 +531,12 @@ let recipe = JSON.parse(localStorage.getItem(RECIPE_KEY) || localStorage.getItem
 let historyList = JSON.parse(localStorage.getItem(HISTORY_KEY) || localStorage.getItem("dogDietHistory_v8") || "[]");
 let selectedIdx = 0;
 
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${name}`));
+  if (name === "db") renderDBTable();
+}
+
 function setStatus(msg) { document.getElementById("statusMsg").textContent = msg || ""; }
 function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 function saveRecipe() { localStorage.setItem(RECIPE_KEY, JSON.stringify(recipe)); }
@@ -537,6 +593,29 @@ function renderFoodList() {
   });
 }
 
+function renderDBTable() {
+  const tbody = document.getElementById("dbTableBody");
+  tbody.innerHTML = db.map((f, idx) => `
+    <tr>
+      <td><b>${f.name}</b></td>
+      <td style="color:var(--muted);">${f.cat}</td>
+      <td>${f.kcal}</td>
+      <td>${f.prot}</td>
+      <td>${f.fat}</td>
+      <td>${f.ca}</td>
+      <td>${f.p}</td>
+      <td style="text-align:right;"><button type="button" class="secondary small" onclick="selectFoodFromDB(${idx})">Usa</button></td>
+    </tr>
+  `).join("");
+}
+
+function selectFoodFromDB(idx) {
+  selectedIdx = idx;
+  syncLabel();
+  renderFoodList();
+  switchTab("diary");
+}
+
 document.getElementById("foodList").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-idx]");
   if (!btn) return;
@@ -572,7 +651,7 @@ function resetDB() {
     db = DEFAULT_DB.map(normalizeFood);
     selectedIdx = 0;
     saveDB();
-    populateCats(); syncLabel(); renderFoodList(); updateAll();
+    populateCats(); syncLabel(); renderFoodList(); renderDBTable(); updateAll();
     setStatus("Database ripristinato.");
   }
 }
@@ -598,7 +677,7 @@ function saveCustomFood() {
   if (existingIdx >= 0) { db[existingIdx] = item; selectedIdx = existingIdx; }
   else { db.push(item); selectedIdx = db.length - 1; }
   saveDB();
-  populateCats(); syncLabel(); renderFoodList(); toggleAddModal();
+  populateCats(); syncLabel(); renderFoodList(); renderDBTable(); toggleAddModal();
   document.getElementById("cfName").value = "";
   renderRiskAlerts([name]);
   setStatus(`Alimento "${name}" salvato nel DB.`);
@@ -654,7 +733,7 @@ function computeCaSuggestion(calc) {
   const targetByRatio = calc.totals.p > 0 ? calc.totals.p * 1.35 : 0;
   const targetCa = Math.max(caNut.minScaled, targetByRatio);
   const deficitMg = Math.max(0, targetCa - calc.totals.ca);
-  const caPerGram = (CALCIO_CARBONATO_100G.ca || 36000) / 100; // 360 mg/g
+  const caPerGram = (CALCIO_CARBONATO_100G.ca || 36000) / 100;
   const suggestedGrams = deficitMg > 0 ? deficitMg / caPerGram : 0;
   const maxCa = caNut.maxScaled ?? Infinity;
   const wouldExceedMax = (calc.totals.ca + suggestedGrams * caPerGram) > maxCa;
@@ -766,6 +845,7 @@ function loadHistoryEntry(id) {
   });
   saveRecipe();
   updateAll();
+  switchTab("diary");
   setStatus(`Caricata ricetta: "${entry.name}".`);
 }
 
@@ -843,7 +923,7 @@ function updateAll(skipTableRebuild = false) {
   document.getElementById("merMealVal").textContent = Math.round(merMeal);
   document.getElementById("recKcal").textContent = Math.round(totals.kcal);
   document.getElementById("recPct").textContent = merMeal > 0 ? Math.round((totals.kcal / merMeal) * 100) + "%" : "0%";
-  document.getElementById("fediafHeading").textContent = `5. Monitoraggio FEDIAF (pasto singolo su ${Math.round(merMeal)} kcal · ${meals} pasti/gg)`;
+  document.getElementById("fediafHeading").textContent = `Monitoraggio FEDIAF (pasto singolo su ${Math.round(merMeal)} kcal · ${meals} pasti/gg)`;
 
   renderRiskAlerts();
   renderCaSuggestion(calc);
@@ -956,7 +1036,7 @@ function importRecipeFile(e) {
         if (d.weight) document.getElementById("dogWeight").value = d.weight;
         if (d.activity) document.getElementById("dogActivity").value = String(d.activity);
         if (d.meals) document.getElementById("mealsPerDay").value = String(d.meals);
-        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
+        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); renderDBTable(); updateAll();
         setStatus("Ricetta importata.");
       } catch { alert("File non valido."); }
     };
@@ -998,7 +1078,7 @@ function importRecipeFile(e) {
             saveHistory();
           }
         }
-        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
+        selectedIdx = 0; populateCats(); syncLabel(); renderFoodList(); renderHistory(); renderDBTable(); updateAll();
         setStatus("Ricetta importata da Excel.");
       } catch { alert("Impossibile leggere il file."); }
     };
@@ -1017,7 +1097,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 
-populateCats(); syncLabel(); renderFoodList(); renderHistory(); updateAll();
+populateCats(); syncLabel(); renderFoodList(); renderHistory(); renderDBTable(); updateAll();
 </script>
 </body>
 </html>
