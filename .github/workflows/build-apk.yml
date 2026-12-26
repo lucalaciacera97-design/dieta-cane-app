@@ -20,15 +20,23 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund || npm install
+      - name: Install dependencies and Capacitor 6 plugins
+        run: |
+          npm ci --no-audit --no-fund || npm install
+          npm install --no-save @capacitor/filesystem@6 @capacitor/share@6 @capacitor/local-notifications@6
 
-      - name: Add Android platform if missing
+      - name: Add or sync Android platform
         run: |
           if [ ! -d "android" ]; then
-            npx --yes @capacitor/cli@latest add android
-          else
-            npx --yes @capacitor/cli@latest copy android
+            npx --yes @capacitor/cli@6 add android
+          fi
+          npx --yes @capacitor/cli@6 sync android
+
+      - name: Ensure POST_NOTIFICATIONS permission in AndroidManifest.xml
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "POST_NOTIFICATIONS" "$MANIFEST"; then
+            sed -i 's/<application/<uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>\n    <application/' "$MANIFEST"
           fi
 
       - name: Fix deprecated proguard file for Gradle 9
